@@ -6,6 +6,10 @@ type RuleDomains struct {
 	// Experimental.
 	Astro RuleDomainValue `field:"optional" json:"astro" yaml:"astro"`
 	// Experimental.
+	BiomePlugin RuleDomainValue `field:"optional" json:"biomePlugin" yaml:"biomePlugin"`
+	// Experimental.
+	Convex RuleDomainValue `field:"optional" json:"convex" yaml:"convex"`
+	// Experimental.
 	Drizzle RuleDomainValue `field:"optional" json:"drizzle" yaml:"drizzle"`
 	// Experimental.
 	Next RuleDomainValue `field:"optional" json:"next" yaml:"next"`
