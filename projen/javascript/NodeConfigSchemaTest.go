@@ -9,6 +9,9 @@ type NodeConfigSchemaTest struct {
 	// enable module mocking in the test runner.
 	// Experimental.
 	ExperimentalTestModuleMocks *bool `field:"optional" json:"experimentalTestModuleMocks" yaml:"experimentalTestModuleMocks"`
+	// run tests matching the given tag filter expression.
+	// Experimental.
+	ExperimentalTestTagFilter *[]*string `field:"optional" json:"experimentalTestTagFilter" yaml:"experimentalTestTagFilter"`
 	// launch test runner on startup.
 	// Experimental.
 	Test *bool `field:"optional" json:"test" yaml:"test"`
@@ -27,9 +30,15 @@ type NodeConfigSchemaTest struct {
 	// include files in coverage report that match this glob pattern.
 	// Experimental.
 	TestCoverageInclude *[]*string `field:"optional" json:"testCoverageInclude" yaml:"testCoverageInclude"`
+	// include source files that were never loaded in the coverage report.
+	// Experimental.
+	TestCoverageIncludeAll *bool `field:"optional" json:"testCoverageIncludeAll" yaml:"testCoverageIncludeAll"`
 	// the line coverage minimum threshold.
 	// Experimental.
 	TestCoverageLines *float64 `field:"optional" json:"testCoverageLines" yaml:"testCoverageLines"`
+	// fail tests that use the 'only' option.
+	// Experimental.
+	TestForbidOnly *bool `field:"optional" json:"testForbidOnly" yaml:"testForbidOnly"`
 	// force test runner to exit upon completion.
 	// Experimental.
 	TestForceExit *bool `field:"optional" json:"testForceExit" yaml:"testForceExit"`

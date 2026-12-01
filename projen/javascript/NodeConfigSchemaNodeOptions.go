@@ -12,12 +12,18 @@ type NodeConfigSchemaNodeOptions struct {
 	// allow use of child process when any permissions are set.
 	// Experimental.
 	AllowChildProcess *bool `field:"optional" json:"allowChildProcess" yaml:"allowChildProcess"`
+	// allow access to environment variables when any permissions are set.
+	// Experimental.
+	AllowEnv *[]*string `field:"optional" json:"allowEnv" yaml:"allowEnv"`
 	// allow use of FFI when any permissions are set.
 	// Experimental.
 	AllowFfi *bool `field:"optional" json:"allowFfi" yaml:"allowFfi"`
 	// allow permissions to read the filesystem.
 	// Experimental.
 	AllowFsRead *[]*string `field:"optional" json:"allowFsRead" yaml:"allowFsRead"`
+	// allow mounting a virtual file system when any permissions are set.
+	// Experimental.
+	AllowFsVfs *bool `field:"optional" json:"allowFsVfs" yaml:"allowFsVfs"`
 	// allow permissions to write in the filesystem.
 	// Experimental.
 	AllowFsWrite *[]*string `field:"optional" json:"allowFsWrite" yaml:"allowFsWrite"`
@@ -106,6 +112,9 @@ type NodeConfigSchemaNodeOptions struct {
 	// enable FIPS crypto at startup.
 	// Experimental.
 	EnableFips *bool `field:"optional" json:"enableFips" yaml:"enableFips"`
+	// publish FIPS indicator results to the crypto.fips.indicator diagnostics channel.
+	// Experimental.
+	EnableFipsIndicatorEvents *bool `field:"optional" json:"enableFipsIndicatorEvents" yaml:"enableFipsIndicatorEvents"`
 	// Source Map V3 support for stack traces.
 	// Experimental.
 	EnableSourceMaps *bool `field:"optional" json:"enableSourceMaps" yaml:"enableSourceMaps"`
@@ -133,9 +142,15 @@ type NodeConfigSchemaNodeOptions struct {
 	// experimental ES Module import.meta.resolve() parentURL support.
 	// Experimental.
 	ExperimentalImportMetaResolve *bool `field:"optional" json:"experimentalImportMetaResolve" yaml:"experimentalImportMetaResolve"`
+	// experimental support for importing source as text with import attributes.
+	// Experimental.
+	ExperimentalImportText *bool `field:"optional" json:"experimentalImportText" yaml:"experimentalImportText"`
 	// use the specified module as a custom loader.
 	// Experimental.
 	ExperimentalLoader *[]*string `field:"optional" json:"experimentalLoader" yaml:"experimentalLoader"`
+	// use the specified file for package map resolution.
+	// Experimental.
+	ExperimentalPackageMap *string `field:"optional" json:"experimentalPackageMap" yaml:"experimentalPackageMap"`
 	// Print pending top-level await.
 	//
 	// If --require-module is true, evaluate asynchronous graphs loaded by `require()` but do not run the microtasks, in order to find and print top-level await in the graph.
@@ -155,15 +170,21 @@ type NodeConfigSchemaNodeOptions struct {
 	// experimental iterable streams API (node:stream/iter).
 	// Experimental.
 	ExperimentalStreamIter *bool `field:"optional" json:"experimentalStreamIter" yaml:"experimentalStreamIter"`
+	// Type-stripping for TypeScript files under node_modules belonging to packages marked "private": true.
+	// Experimental.
+	ExperimentalStripPrivateModules *bool `field:"optional" json:"experimentalStripPrivateModules" yaml:"experimentalStripPrivateModules"`
+	// experimental node:vfs module.
+	// Experimental.
+	ExperimentalVfs *bool `field:"optional" json:"experimentalVfs" yaml:"experimentalVfs"`
 	// experimental ES Module support in vm module.
 	// Experimental.
 	ExperimentalVmModules *bool `field:"optional" json:"experimentalVmModules" yaml:"experimentalVmModules"`
-	// experimental WebSocket API.
-	// Experimental.
-	ExperimentalWebsocket *bool `field:"optional" json:"experimentalWebsocket" yaml:"experimentalWebsocket"`
 	// experimental Web Storage API.
 	// Experimental.
 	ExperimentalWebstorage *bool `field:"optional" json:"experimentalWebstorage" yaml:"experimentalWebstorage"`
+	// experimental Web Worker API.
+	// Experimental.
+	ExperimentalWebWorker *bool `field:"optional" json:"experimentalWebWorker" yaml:"experimentalWebWorker"`
 	// hide extra information on fatal exception that causes exit.
 	// Experimental.
 	ExtraInfoOnFatalException *bool `field:"optional" json:"extraInfoOnFatalException" yaml:"extraInfoOnFatalException"`
@@ -173,7 +194,7 @@ type NodeConfigSchemaNodeOptions struct {
 	// disable loading non-context-aware addons.
 	// Experimental.
 	ForceContextAware *bool `field:"optional" json:"forceContextAware" yaml:"forceContextAware"`
-	// force FIPS crypto (cannot be disabled).
+	// force FIPS crypto (optional mode: provider or strict).
 	// Experimental.
 	ForceFips *bool `field:"optional" json:"forceFips" yaml:"forceFips"`
 	// enforces 'uncaughtException' event on Node API asynchronous callbacks.
@@ -347,9 +368,15 @@ type NodeConfigSchemaNodeOptions struct {
 	// include files in coverage report that match this glob pattern.
 	// Experimental.
 	TestCoverageInclude *[]*string `field:"optional" json:"testCoverageInclude" yaml:"testCoverageInclude"`
+	// include source files that were never loaded in the coverage report.
+	// Experimental.
+	TestCoverageIncludeAll *bool `field:"optional" json:"testCoverageIncludeAll" yaml:"testCoverageIncludeAll"`
 	// the line coverage minimum threshold.
 	// Experimental.
 	TestCoverageLines *float64 `field:"optional" json:"testCoverageLines" yaml:"testCoverageLines"`
+	// fail tests that use the 'only' option.
+	// Experimental.
+	TestForbidOnly *bool `field:"optional" json:"testForbidOnly" yaml:"testForbidOnly"`
 	// specifies the path to the global setup file.
 	// Experimental.
 	TestGlobalSetup *string `field:"optional" json:"testGlobalSetup" yaml:"testGlobalSetup"`
@@ -473,7 +500,7 @@ type NodeConfigSchemaNodeOptions struct {
 	UseEnvProxy *bool `field:"optional" json:"useEnvProxy" yaml:"useEnvProxy"`
 	// This option is no longer supported and a no-op.
 	//
-	// Options are 'off' (default), 'on' (report a warning to stderr), or 'silent' (same as 'off').
+	// It still accepts these values for compatibility: 'off' (default), 'on' (report a warning to stderr), or 'silent' (same as 'off').
 	// Experimental.
 	UseLargepages *string `field:"optional" json:"useLargepages" yaml:"useLargepages"`
 	// use OpenSSL's default CA store.
@@ -502,6 +529,9 @@ type NodeConfigSchemaNodeOptions struct {
 	// preserve outputs on watch mode restart.
 	// Experimental.
 	WatchPreserveOutput *bool `field:"optional" json:"watchPreserveOutput" yaml:"watchPreserveOutput"`
+	// start worker threads from the bootstrapped context in the built-in startup snapshot.
+	// Experimental.
+	WorkerSnapshot *bool `field:"optional" json:"workerSnapshot" yaml:"workerSnapshot"`
 	// automatically zero-fill all newly allocated Buffer instances.
 	// Experimental.
 	ZeroFillBuffers *bool `field:"optional" json:"zeroFillBuffers" yaml:"zeroFillBuffers"`

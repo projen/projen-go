@@ -9,12 +9,18 @@ type NodeConfigSchemaPermission struct {
 	// allow use of child process when any permissions are set.
 	// Experimental.
 	AllowChildProcess *bool `field:"optional" json:"allowChildProcess" yaml:"allowChildProcess"`
+	// allow access to environment variables when any permissions are set.
+	// Experimental.
+	AllowEnv *[]*string `field:"optional" json:"allowEnv" yaml:"allowEnv"`
 	// allow use of FFI when any permissions are set.
 	// Experimental.
 	AllowFfi *bool `field:"optional" json:"allowFfi" yaml:"allowFfi"`
 	// allow permissions to read the filesystem.
 	// Experimental.
 	AllowFsRead *[]*string `field:"optional" json:"allowFsRead" yaml:"allowFsRead"`
+	// allow mounting a virtual file system when any permissions are set.
+	// Experimental.
+	AllowFsVfs *bool `field:"optional" json:"allowFsVfs" yaml:"allowFsVfs"`
 	// allow permissions to write in the filesystem.
 	// Experimental.
 	AllowFsWrite *[]*string `field:"optional" json:"allowFsWrite" yaml:"allowFsWrite"`
