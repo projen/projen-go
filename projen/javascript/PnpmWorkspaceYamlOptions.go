@@ -79,15 +79,17 @@ type PnpmWorkspaceYamlOptions struct {
 	// Multi-ecosystem support is experimental. Added in: v12.4.0 (pnpm v12 only).
 	// Experimental.
 	Cargo *PnpmWorkspaceYamlSchemaCargo `field:"optional" json:"cargo" yaml:"cargo"`
-	// Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default.
+	// Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default. The packages may also be nested under catalog.entries to configure cleanup and pnpm add behavior alongside them; without entries, a key named unused refers to a package.
 	// Experimental.
-	Catalog *map[string]*string `field:"optional" json:"catalog" yaml:"catalog"`
+	Catalog interface{} `field:"optional" json:"catalog" yaml:"catalog"`
 	// Controlling if and how dependencies are added to the default catalog.
+	//
+	// When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
 	// Experimental.
 	CatalogMode PnpmWorkspaceYamlSchemaCatalogMode `field:"optional" json:"catalogMode" yaml:"catalogMode"`
 	// When set to true, pnpm will remove unused catalog entries during installation.
 	//
-	// `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins.
+	// `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting.
 	// Experimental.
 	CatalogPrune *bool `field:"optional" json:"catalogPrune" yaml:"catalogPrune"`
 	// Define arbitrarily named catalogs.

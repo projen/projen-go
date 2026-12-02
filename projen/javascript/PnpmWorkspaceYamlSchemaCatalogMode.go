@@ -2,6 +2,8 @@ package javascript
 
 
 // Controlling if and how dependencies are added to the default catalog.
+//
+// When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
 // Experimental.
 type PnpmWorkspaceYamlSchemaCatalogMode string
 
