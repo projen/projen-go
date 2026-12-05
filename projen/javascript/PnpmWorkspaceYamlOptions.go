@@ -220,6 +220,11 @@ type PnpmWorkspaceYamlOptions struct {
 	// When enabled, pnpm opens the store's SQLite database in immutable mode and never writes to the store. Works best together with --offline and --frozen-lockfile; incompatible with --force. Added in pnpm v11.7.0.
 	// Experimental.
 	FrozenStore *bool `field:"optional" json:"frozenStore" yaml:"frozenStore"`
+	// Describes the releases of a repository that a gh-release: tool is installed from.
+	//
+	// Use it when pnpm picks the wrong asset or command, or cannot pick one. Each key is the <owner>/<repository> of the specifier. pnpm ignores this setting in the global configuration file; set it in pnpm-workspace.yaml. Added in pnpm v12.27.0.
+	// Experimental.
+	GhReleaseTools *map[string]*PnpmWorkspaceYamlSchemaGhReleaseTools `field:"optional" json:"ghReleaseTools" yaml:"ghReleaseTools"`
 	// When set to true, the generated lockfile name after installation will be named based on the current branch name to completely avoid merge conflicts.
 	// Experimental.
 	GitBranchLockfile *bool `field:"optional" json:"gitBranchLockfile" yaml:"gitBranchLockfile"`
@@ -365,7 +370,7 @@ type PnpmWorkspaceYamlOptions struct {
 	MinimumReleaseAge *float64 `field:"optional" json:"minimumReleaseAge" yaml:"minimumReleaseAge"`
 	// If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`.
 	//
-	// The exclusion works by `package name` and applies to all versions of that package.
+	// A bare name or name pattern (@myorg/*) applies to all versions of the package. Versioned entries (name@1.2.3, or a disjunction name@4.47.0 || 5.102.1) exempt specific versions, and since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
 	// Experimental.
 	MinimumReleaseAgeExclude *[]*string `field:"optional" json:"minimumReleaseAgeExclude" yaml:"minimumReleaseAgeExclude"`
 	// When set to true, pnpm add, pnpm update, and pnpm remove prune the entries of minimumReleaseAgeExclude in pnpm-workspace.yaml that the freshly written lockfile no longer resolves: a version that is gone is dropped (an entry is removed once none of its versions remain), and an entry for a package that is no longer in the lockfile is removed too. Name patterns (@myorg/*) are always kept.
@@ -655,7 +660,7 @@ type PnpmWorkspaceYamlOptions struct {
 	StrictStorePkgContentCheck *bool `field:"optional" json:"strictStorePkgContentCheck" yaml:"strictStorePkgContentCheck"`
 	// Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install.
 	//
-	// Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare.
+	// Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare. Since pnpm v12.26.0, the object form also accepts resolve, fetch, and required lists of platform tags, for a lockfile that covers more platforms than each machine downloads.
 	// Experimental.
 	SupportedArchitectures interface{} `field:"optional" json:"supportedArchitectures" yaml:"supportedArchitectures"`
 	// When symlink is set to false, pnpm creates a virtual store directory without any symlinks.
@@ -692,6 +697,8 @@ type PnpmWorkspaceYamlOptions struct {
 	// Experimental.
 	TrustPolicy PnpmWorkspaceYamlSchemaTrustPolicy `field:"optional" json:"trustPolicy" yaml:"trustPolicy"`
 	// You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement.
+	//
+	// Versioned name patterns follow the same rules as minimumReleaseAgeExclude; since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
 	// Experimental.
 	TrustPolicyExclude *[]*string `field:"optional" json:"trustPolicyExclude" yaml:"trustPolicyExclude"`
 	// When set to `true`, `pnpm add`, `pnpm update`, and `pnpm remove` prune the entries of [`trustPolicyExclude`](#trustpolicyexclude) in `pnpm-workspace.yaml` that the freshly written lockfile no longer resolves: a version that is gone is dropped (an entry is removed once none of its versions remain), and an entry for a package that is no longer in the lockfile is removed too. Name patterns (`@myorg/*`) are always kept.

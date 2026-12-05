@@ -730,6 +730,61 @@ func init() {
 		"projen.javascript.PnpmWorkspaceYamlSchemaExecutionEnv",
 		reflect.TypeOf((*PnpmWorkspaceYamlSchemaExecutionEnv)(nil)).Elem(),
 	)
+	_jsii_.RegisterStruct(
+		"projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools",
+		reflect.TypeOf((*PnpmWorkspaceYamlSchemaGhReleaseTools)(nil)).Elem(),
+	)
+	_jsii_.RegisterStruct(
+		"projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles",
+		reflect.TypeOf((*PnpmWorkspaceYamlSchemaGhReleaseToolsFiles)(nil)).Elem(),
+	)
+	_jsii_.RegisterEnum(
+		"projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat",
+		reflect.TypeOf((*PnpmWorkspaceYamlSchemaGhReleaseToolsFormat)(nil)).Elem(),
+		map[string]interface{}{
+			"TAR_PERIOD_GZ": PnpmWorkspaceYamlSchemaGhReleaseToolsFormat_TAR_PERIOD_GZ,
+			"TAR_PERIOD_XZ": PnpmWorkspaceYamlSchemaGhReleaseToolsFormat_TAR_PERIOD_XZ,
+			"ZIP": PnpmWorkspaceYamlSchemaGhReleaseToolsFormat_ZIP,
+			"GZ": PnpmWorkspaceYamlSchemaGhReleaseToolsFormat_GZ,
+			"RAW": PnpmWorkspaceYamlSchemaGhReleaseToolsFormat_RAW,
+		},
+	)
+	_jsii_.RegisterStruct(
+		"projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides",
+		reflect.TypeOf((*PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides)(nil)).Elem(),
+	)
+	_jsii_.RegisterStruct(
+		"projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles",
+		reflect.TypeOf((*PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles)(nil)).Elem(),
+	)
+	_jsii_.RegisterEnum(
+		"projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat",
+		reflect.TypeOf((*PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat)(nil)).Elem(),
+		map[string]interface{}{
+			"TAR_PERIOD_GZ": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat_TAR_PERIOD_GZ,
+			"TAR_PERIOD_XZ": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat_TAR_PERIOD_XZ,
+			"ZIP": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat_ZIP,
+			"GZ": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat_GZ,
+			"RAW": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat_RAW,
+		},
+	)
+	_jsii_.RegisterEnum(
+		"projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch",
+		reflect.TypeOf((*PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch)(nil)).Elem(),
+		map[string]interface{}{
+			"AMD64": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch_AMD64,
+			"ARM64": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch_ARM64,
+		},
+	)
+	_jsii_.RegisterEnum(
+		"projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos",
+		reflect.TypeOf((*PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos)(nil)).Elem(),
+		map[string]interface{}{
+			"LINUX": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos_LINUX,
+			"DARWIN": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos_DARWIN,
+			"WINDOWS": PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos_WINDOWS,
+		},
+	)
 	_jsii_.RegisterEnum(
 		"projen.javascript.PnpmWorkspaceYamlSchemaHoistingLimits",
 		reflect.TypeOf((*PnpmWorkspaceYamlSchemaHoistingLimits)(nil)).Elem(),
