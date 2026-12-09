@@ -35,11 +35,14 @@ type PnpmWorkspaceYamlOptions struct {
 	AllowUnusedPatches *bool `field:"optional" json:"allowUnusedPatches" yaml:"allowUnusedPatches"`
 	// Experimental.
 	Audit *PnpmWorkspaceYamlSchemaAudit `field:"optional" json:"audit" yaml:"audit"`
+	// Configures pnpm audit.
+	//
+	// Deprecated: pnpm 13 will not read this setting; use audit instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	AuditConfig *PnpmWorkspaceYamlSchemaAuditConfig `field:"optional" json:"auditConfig" yaml:"auditConfig"`
 	// Controls the level of issues reported by `pnpm audit`.
 	//
-	// When set to 'low', all vulnerabilities are reported. When set to 'moderate', 'high', or 'critical', only vulnerabilities with that severity or higher are reported.
+	// When set to 'low', all vulnerabilities are reported. When set to 'moderate', 'high', or 'critical', only vulnerabilities with that severity or higher are reported. Deprecated: pnpm 13 will not read this setting; use audit.level instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	AuditLevel PnpmWorkspaceYamlSchemaAuditLevel `field:"optional" json:"auditLevel" yaml:"auditLevel"`
 	// When set to true, pnpm install and pnpm add deduplicate compatible dependency versions during installation.
@@ -89,7 +92,7 @@ type PnpmWorkspaceYamlOptions struct {
 	CatalogMode PnpmWorkspaceYamlSchemaCatalogMode `field:"optional" json:"catalogMode" yaml:"catalogMode"`
 	// When set to true, pnpm will remove unused catalog entries during installation.
 	//
-	// `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting.
+	// `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting. Deprecated: pnpm 13 will not read this setting; use catalog.unused instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	CatalogPrune *bool `field:"optional" json:"catalogPrune" yaml:"catalogPrune"`
 	// Define arbitrarily named catalogs.
@@ -110,6 +113,8 @@ type PnpmWorkspaceYamlOptions struct {
 	// Experimental.
 	Ci *bool `field:"optional" json:"ci" yaml:"ci"`
 	// When set to `true`, pnpm will remove unused catalog entries during installation.
+	//
+	// Deprecated: pnpm 13 will not read this setting; use catalog.unused instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	CleanupUnusedCatalogs *bool `field:"optional" json:"cleanupUnusedCatalogs" yaml:"cleanupUnusedCatalogs"`
 	// Controls colors in the output.
@@ -138,9 +143,11 @@ type PnpmWorkspaceYamlOptions struct {
 	// Experimental.
 	DedupeInjectedDeps *bool `field:"optional" json:"dedupeInjectedDeps" yaml:"dedupeInjectedDeps"`
 	// When this setting is set to true, packages with peer dependencies will be deduplicated after peers resolution.
+	//
+	// Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 	// Experimental.
 	DedupePeerDependents *bool `field:"optional" json:"dedupePeerDependents" yaml:"dedupePeerDependents"`
-	// When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies.
+	// When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 	// Experimental.
 	DedupePeers *bool `field:"optional" json:"dedupePeers" yaml:"dedupePeers"`
 	// When deploying a package or installing a local package, all files of the package are copied.
@@ -157,7 +164,7 @@ type PnpmWorkspaceYamlOptions struct {
 	// When `true`, `pnpm publish` writes the README file's content into the published package.json (the `readme` field), so registries such as npmjs.com render the package's README. Added in pnpm 6.28.0; pnpm does not embed the README unless this is enabled. It also won't override a `readme` field already set in the package.json
 	// Experimental.
 	EmbedReadme *bool `field:"optional" json:"embedReadme" yaml:"embedReadme"`
-	// When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm.
+	// When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm. Deprecated: pnpm 13 will not read this setting; use virtualStoreType: global instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	EnableGlobalVirtualStore *bool `field:"optional" json:"enableGlobalVirtualStore" yaml:"enableGlobalVirtualStore"`
 	// When false, pnpm will not write any files to the modules directory (node_modules).
@@ -288,6 +295,8 @@ type PnpmWorkspaceYamlOptions struct {
 	// Experimental.
 	IgnoreDepScripts *bool `field:"optional" json:"ignoreDepScripts" yaml:"ignoreDepScripts"`
 	// A list of optional dependencies that the install should be skipped.
+	//
+	// Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 	// Experimental.
 	IgnoredOptionalDependencies *[]*string `field:"optional" json:"ignoredOptionalDependencies" yaml:"ignoredOptionalDependencies"`
 	// Default is undefined.
@@ -392,7 +401,7 @@ type PnpmWorkspaceYamlOptions struct {
 	// The directory in which dependencies will be installed (instead of node_modules).
 	// Experimental.
 	ModulesDir *string `field:"optional" json:"modulesDir" yaml:"modulesDir"`
-	// Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0.
+	// Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0. Deprecated: pnpm 13 will not read this setting; declare the registry in registries with a prefix instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	NamedRegistries *map[string]*string `field:"optional" json:"namedRegistries" yaml:"namedRegistries"`
 	// Controls the maximum number of HTTP(S) requests to process simultaneously.
@@ -404,7 +413,7 @@ type PnpmWorkspaceYamlOptions struct {
 	// Configure custom Node.js download mirrors in `pnpm-workspace.yaml`. The keys are release channels (`release`, `rc`, `nightly`, `v8-canary`, etc.) and the values are base URLs.
 	// Experimental.
 	NodeDownloadMirrors *map[string]*string `field:"optional" json:"nodeDownloadMirrors" yaml:"nodeDownloadMirrors"`
-	// When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place.
+	// When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	NodeExperimentalPackageMap *bool `field:"optional" json:"nodeExperimentalPackageMap" yaml:"nodeExperimentalPackageMap"`
 	// Defines what linker should be used for installing Node packages.
@@ -418,7 +427,7 @@ type PnpmWorkspaceYamlOptions struct {
 	// Groups the package-map settings, which control node_modules/.package-map.json during isolated and hoisted installs. Replaces nodeExperimentalPackageMap and nodePackageMapType, which still work; nodePackageMap takes precedence when both are set in the same place. Added in pnpm v12.13.0.
 	// Experimental.
 	NodePackageMap *PnpmWorkspaceYamlSchemaNodePackageMap `field:"optional" json:"nodePackageMap" yaml:"nodePackageMap"`
-	// Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place.
+	// Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	NodePackageMapType PnpmWorkspaceYamlSchemaNodePackageMapType `field:"optional" json:"nodePackageMapType" yaml:"nodePackageMapType"`
 	// The Node.js version to use when checking a package's engines setting.
@@ -477,6 +486,9 @@ type PnpmWorkspaceYamlOptions struct {
 	// The generated patch file will be saved to this directory.
 	// Experimental.
 	PatchesDir *string `field:"optional" json:"patchesDir" yaml:"patchesDir"`
+	// Rules for handling peer dependencies.
+	//
+	// Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 	// Experimental.
 	PeerDependencyRules *PnpmWorkspaceYamlSchemaPeerDependencyRules `field:"optional" json:"peerDependencyRules" yaml:"peerDependencyRules"`
 	// Max length of the peer IDs suffix added to dependency keys in the lockfile.
@@ -568,6 +580,8 @@ type PnpmWorkspaceYamlOptions struct {
 	// Experimental.
 	Registry *string `field:"optional" json:"registry" yaml:"registry"`
 	// Set this to true if the registry that you are using returns the "time" field in the abbreviated metadata.
+	//
+	// Deprecated: pnpm 13 will not read this setting; declare the registry in registries with supportsTimeField instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	RegistrySupportsTimeField *bool `field:"optional" json:"registrySupportsTimeField" yaml:"registrySupportsTimeField"`
 	// The server that shares task results and dependency builds between machines, and the keys every shared artifact is signed and verified with.
@@ -627,7 +641,7 @@ type PnpmWorkspaceYamlOptions struct {
 	SideEffectsCache interface{} `field:"optional" json:"sideEffectsCache" yaml:"sideEffectsCache"`
 	// Only use the side effects cache if present, do not create it for new packages.
 	//
-	// The older spelling of sideEffectsCache: { read: true, write: false }.
+	// The older spelling of sideEffectsCache: { read: true, write: false }. Deprecated: pnpm 13 will not read this setting; use sideEffectsCache.read and sideEffectsCache.write instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	SideEffectsCacheReadonly *bool `field:"optional" json:"sideEffectsCacheReadonly" yaml:"sideEffectsCacheReadonly"`
 	// Agent skills that approved dependencies ship.
@@ -716,6 +730,9 @@ type PnpmWorkspaceYamlOptions struct {
 	UnsafePerm *bool `field:"optional" json:"unsafePerm" yaml:"unsafePerm"`
 	// Experimental.
 	Update *PnpmWorkspaceYamlSchemaUpdate `field:"optional" json:"update" yaml:"update"`
+	// Deprecated: pnpm 13 will not read this setting;
+	//
+	// use update.ignoreDeps instead. pnpm v12.28.0 warns when it is set.
 	// Experimental.
 	UpdateConfig *PnpmWorkspaceYamlSchemaUpdateConfig `field:"optional" json:"updateConfig" yaml:"updateConfig"`
 	// When true, pnpm will check for updates to the installed packages and notify the user.
@@ -762,7 +779,7 @@ type PnpmWorkspaceYamlOptions struct {
 	VirtualStoreType PnpmWorkspaceYamlSchemaVirtualStoreType `field:"optional" json:"virtualStoreType" yaml:"virtualStoreType"`
 	// When true, an install that resolves the whole dependency graph warns about every entry in overrides that matched no dependency.
 	//
-	// Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0.
+	// Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 	// Experimental.
 	WarnUnusedOverrides *bool `field:"optional" json:"warnUnusedOverrides" yaml:"warnUnusedOverrides"`
 	// Set the maximum number of tasks to run simultaneously.

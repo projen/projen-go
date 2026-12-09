@@ -1,6 +1,9 @@
 package javascript
 
 
+// Rules for handling peer dependencies.
+//
+// Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 // Experimental.
 type PnpmWorkspaceYamlSchemaPeerDependencyRules struct {
 	// Any peer dependency matching the pattern will be resolved from any version, regardless of the range specified in "peerDependencies".

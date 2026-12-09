@@ -31,5 +31,8 @@ type PnpmWorkspaceYamlSchemaVersioning struct {
 	// Caps the bump that a release from the current checkout may apply, after dependent propagation and fixed-group resolution.
 	// Experimental.
 	MaxBump PnpmWorkspaceYamlSchemaVersioningMaxBump `field:"optional" json:"maxBump" yaml:"maxBump"`
+	// pnpm version -r treats the private packages in this list as published: it checks the registry for their first release and stores their changelog sections according to versioning.changelog.storage. Added in pnpm v12.28.0.
+	// Experimental.
+	PublishedPrivatePackages *[]*string `field:"optional" json:"publishedPrivatePackages" yaml:"publishedPrivatePackages"`
 }
 
