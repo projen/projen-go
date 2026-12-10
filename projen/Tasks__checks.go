@@ -77,10 +77,6 @@ func (t *jsiiProxy_Tasks) validateRunTaskParameters(name *string, args *[]interf
 
 	for idx_090772, v := range *args {
 		switch v.(type) {
-		case *string:
-			// ok
-		case string:
-			// ok
 		case *float64:
 			// ok
 		case float64:
@@ -125,8 +121,12 @@ func (t *jsiiProxy_Tasks) validateRunTaskParameters(name *string, args *[]interf
 			// ok
 		case uint64:
 			// ok
+		case *string:
+			// ok
+		case string:
+			// ok
 		default:
-			return fmt.Errorf("parameter args[%#v] must be one of the allowed types: *string, *float64; received %#v (a %T)", idx_090772, v, v)
+			return fmt.Errorf("parameter args[%#v] must be one of the allowed types: *float64, *string; received %#v (a %T)", idx_090772, v, v)
 		}
 	}
 
