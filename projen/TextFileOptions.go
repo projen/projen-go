@@ -23,8 +23,10 @@ type TextFileOptions struct {
 	//
 	// Experimental.
 	Executable *bool `field:"optional" json:"executable" yaml:"executable"`
-	// Adds the projen marker to the file.
-	// Default: - marker will be included as long as the project is not ejected.
+	// Prepend the projen marker using `markerCommentPrefix`.
+	//
+	// The marker is omitted when this is false or the project is ejected.
+	// Default: false.
 	//
 	// Experimental.
 	Marker *bool `field:"optional" json:"marker" yaml:"marker"`
@@ -40,5 +42,18 @@ type TextFileOptions struct {
 	//
 	// Experimental.
 	Lines *[]*string `field:"optional" json:"lines" yaml:"lines"`
+	// Single-line comment prefix for the projen marker.
+	//
+	// Choose a prefix that matches the file format, such as `#` or `//`. A space
+	// is added between the prefix and the marker; an empty string writes the bare
+	// marker. Only used when `marker` is true and the project is not ejected.
+	//
+	// Example:
+	//   "//"
+	//
+	// Default: "#".
+	//
+	// Experimental.
+	MarkerCommentPrefix *string `field:"optional" json:"markerCommentPrefix" yaml:"markerCommentPrefix"`
 }
 
