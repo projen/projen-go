@@ -62,12 +62,13 @@ func (j *jsiiProxy_GithubCredentials) TokenRef() *string {
 
 // Provide API access through a GitHub App.
 //
-// The GitHub App must be installed on the GitHub repo, its App ID and a
-// private key must be added as secrets to the repo. The name of the secrets
-// can be specified here.
+// The GitHub App must be installed on the GitHub repo, and its Client ID and
+// a private key must be added as secrets to the repo. Until the Client ID
+// secret is added, the App ID secret is used in its place. The name of the
+// secrets can be specified here.
 // See: https://projen.io/docs/integrations/github/#github-app
 //
-// Default: - app id stored in "PROJEN_APP_ID" and private key stored in "PROJEN_APP_PRIVATE_KEY" with all permissions attached to the app.
+// Default: - client id stored in "PROJEN_APP_CLIENT_ID" (falling back to the app id stored in "PROJEN_APP_ID") and private key stored in "PROJEN_APP_PRIVATE_KEY" with all permissions attached to the app.
 //
 // Experimental.
 func GithubCredentials_FromApp(options *GithubCredentialsAppOptions) GithubCredentials {

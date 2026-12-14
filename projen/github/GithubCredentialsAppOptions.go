@@ -8,10 +8,31 @@ import (
 // Experimental.
 type GithubCredentialsAppOptions struct {
 	// The secret containing the GitHub App ID.
-	// Default: "PROJEN_APP_ID".
+	//
+	// When `clientIdSecret` is also set, this is used only as a fallback while
+	// that secret is empty. When only this is set, it is passed as `client-id`
+	// and the workflow logs a warning to set `clientIdSecret`.
+	// Default: - "PROJEN_APP_ID", unless `clientIdSecret` is set.
+	//
+	// Deprecated: `actions/create-github-app-token` has deprecated the App ID in
+	// favor of the Client ID. Add the App's Client ID as a secret and use
+	// `clientIdSecret` instead.
+	AppIdSecret *string `field:"optional" json:"appIdSecret" yaml:"appIdSecret"`
+	// The secret containing the GitHub App's Client ID.
+	//
+	// The token step passes it as `client-id`. The Client ID is shown on the
+	// App's settings page (e.g. `Iv23li...`) and is a different value from the
+	// App ID.
+	//
+	// When neither this nor `appIdSecret` is set, the default secret names are
+	// used, and the App ID is passed in its place while the Client ID secret is
+	// empty, with a warning, so a repo switches to the Client ID as soon as the
+	// secret is added. When both are set, the same fallback applies to the
+	// names given. When only this is set, there is no fallback.
+	// Default: - "PROJEN_APP_CLIENT_ID", unless `appIdSecret` is set.
 	//
 	// Experimental.
-	AppIdSecret *string `field:"optional" json:"appIdSecret" yaml:"appIdSecret"`
+	ClientIdSecret *string `field:"optional" json:"clientIdSecret" yaml:"clientIdSecret"`
 	// The GitHub Actions environment the secrets are added to.
 	//
 	// This can be used to add explicit approval steps to access the secrets.
