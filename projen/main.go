@@ -1379,6 +1379,27 @@ func init() {
 			return &jsiiProxy_Testing{}
 		},
 	)
+	_jsii_.RegisterEnum(
+		"projen.TestingFileParser",
+		reflect.TypeOf((*TestingFileParser)(nil)).Elem(),
+		map[string]interface{}{
+			"JSON": TestingFileParser_JSON,
+			"YAML": TestingFileParser_YAML,
+			"TOML": TestingFileParser_TOML,
+			"INI": TestingFileParser_INI,
+			"XML": TestingFileParser_XML,
+			"PROPERTIES": TestingFileParser_PROPERTIES,
+			"TEXT": TestingFileParser_TEXT,
+		},
+	)
+	_jsii_.RegisterStruct(
+		"projen.TestingSnapshot",
+		reflect.TypeOf((*TestingSnapshot)(nil)).Elem(),
+	)
+	_jsii_.RegisterStruct(
+		"projen.TestingSnapshotOptions",
+		reflect.TypeOf((*TestingSnapshotOptions)(nil)).Elem(),
+	)
 	_jsii_.RegisterClass(
 		"projen.TextFile",
 		reflect.TypeOf((*TextFile)(nil)).Elem(),

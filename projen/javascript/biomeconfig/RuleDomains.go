@@ -12,6 +12,8 @@ type RuleDomains struct {
 	// Experimental.
 	Drizzle RuleDomainValue `field:"optional" json:"drizzle" yaml:"drizzle"`
 	// Experimental.
+	Github RuleDomainValue `field:"optional" json:"github" yaml:"github"`
+	// Experimental.
 	Next RuleDomainValue `field:"optional" json:"next" yaml:"next"`
 	// Experimental.
 	Playwright RuleDomainValue `field:"optional" json:"playwright" yaml:"playwright"`
