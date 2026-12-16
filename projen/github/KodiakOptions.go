@@ -11,6 +11,11 @@ type KodiakOptions struct {
 	//
 	// Experimental.
 	Approve *KodiakApproveOptions `field:"optional" json:"approve" yaml:"approve"`
+	// Label that disables Kodiak on a pull request.
+	// Default: "kodiak:disabled".
+	//
+	// Experimental.
+	DisableBotLabel *string `field:"optional" json:"disableBotLabel" yaml:"disableBotLabel"`
 	// Merge settings (`[merge]`).
 	// Default: - default Kodiak merge behavior.
 	//

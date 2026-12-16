@@ -480,8 +480,38 @@ func init() {
 		},
 	)
 	_jsii_.RegisterStruct(
+		"projen.github.KodiakMergeMessageOptions",
+		reflect.TypeOf((*KodiakMergeMessageOptions)(nil)).Elem(),
+	)
+	_jsii_.RegisterStruct(
 		"projen.github.KodiakMergeOptions",
 		reflect.TypeOf((*KodiakMergeOptions)(nil)).Elem(),
+	)
+	_jsii_.RegisterEnum(
+		"projen.github.KodiakMessageBody",
+		reflect.TypeOf((*KodiakMessageBody)(nil)).Elem(),
+		map[string]interface{}{
+			"GITHUB_DEFAULT": KodiakMessageBody_GITHUB_DEFAULT,
+			"PULL_REQUEST_BODY": KodiakMessageBody_PULL_REQUEST_BODY,
+			"EMPTY": KodiakMessageBody_EMPTY,
+		},
+	)
+	_jsii_.RegisterEnum(
+		"projen.github.KodiakMessageBodyType",
+		reflect.TypeOf((*KodiakMessageBodyType)(nil)).Elem(),
+		map[string]interface{}{
+			"MARKDOWN": KodiakMessageBodyType_MARKDOWN,
+			"PLAIN_TEXT": KodiakMessageBodyType_PLAIN_TEXT,
+			"HTML": KodiakMessageBodyType_HTML,
+		},
+	)
+	_jsii_.RegisterEnum(
+		"projen.github.KodiakMessageTitle",
+		reflect.TypeOf((*KodiakMessageTitle)(nil)).Elem(),
+		map[string]interface{}{
+			"GITHUB_DEFAULT": KodiakMessageTitle_GITHUB_DEFAULT,
+			"PULL_REQUEST_TITLE": KodiakMessageTitle_PULL_REQUEST_TITLE,
+		},
 	)
 	_jsii_.RegisterStruct(
 		"projen.github.KodiakOptions",

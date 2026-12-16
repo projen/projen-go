@@ -19,5 +19,12 @@ type KodiakUpdateOptions struct {
 	//
 	// Experimental.
 	IgnoredUsernames *[]*string `field:"optional" json:"ignoredUsernames" yaml:"ignoredUsernames"`
+	// Only update pull requests that have the automerge label.
+	//
+	// Only applies when `always` is enabled.
+	// Default: true.
+	//
+	// Experimental.
+	RequireAutomergeLabel *bool `field:"optional" json:"requireAutomergeLabel" yaml:"requireAutomergeLabel"`
 }
 
