@@ -25,6 +25,15 @@ func init() {
 			"SPLIT": AnnotationStyle_SPLIT,
 		},
 	)
+	_jsii_.RegisterEnum(
+		"projen.python.uvConfig.Attestations",
+		reflect.TypeOf((*Attestations)(nil)).Elem(),
+		map[string]interface{}{
+			"AUTOMATIC": Attestations_AUTOMATIC,
+			"ALWAYS": Attestations_ALWAYS,
+			"NEVER": Attestations_NEVER,
+		},
+	)
 	_jsii_.RegisterStruct(
 		"projen.python.uvConfig.AuditOptions",
 		reflect.TypeOf((*AuditOptions)(nil)).Elem(),
@@ -140,6 +149,10 @@ func init() {
 			"EXPLICIT": PrereleaseMode_EXPLICIT,
 			"IF_HYPHEN_NECESSARY_HYPHEN_OR_HYPHEN_EXPLICIT": PrereleaseMode_IF_HYPHEN_NECESSARY_HYPHEN_OR_HYPHEN_EXPLICIT,
 		},
+	)
+	_jsii_.RegisterStruct(
+		"projen.python.uvConfig.ProxyIndex",
+		reflect.TypeOf((*ProxyIndex)(nil)).Elem(),
 	)
 	_jsii_.RegisterEnum(
 		"projen.python.uvConfig.PythonDownloads",
@@ -258,9 +271,18 @@ func init() {
 			"X86_UNDERSCORE_64_HYPHEN_LINUX_HYPHEN_ANDROID": TargetTriple_X86_UNDERSCORE_64_HYPHEN_LINUX_HYPHEN_ANDROID,
 			"WASM32_HYPHEN_PYODIDE2024": TargetTriple_WASM32_HYPHEN_PYODIDE2024,
 			"WASM32_HYPHEN_PYODIDE2025": TargetTriple_WASM32_HYPHEN_PYODIDE2025,
+			"WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0": TargetTriple_WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0,
 			"ARM64_HYPHEN_APPLE_HYPHEN_IOS": TargetTriple_ARM64_HYPHEN_APPLE_HYPHEN_IOS,
 			"ARM64_HYPHEN_APPLE_HYPHEN_IOS_HYPHEN_SIMULATOR": TargetTriple_ARM64_HYPHEN_APPLE_HYPHEN_IOS_HYPHEN_SIMULATOR,
 			"X86_UNDERSCORE_64_HYPHEN_APPLE_HYPHEN_IOS_HYPHEN_SIMULATOR": TargetTriple_X86_UNDERSCORE_64_HYPHEN_APPLE_HYPHEN_IOS_HYPHEN_SIMULATOR,
+		},
+	)
+	_jsii_.RegisterEnum(
+		"projen.python.uvConfig.TlsCaStore",
+		reflect.TypeOf((*TlsCaStore)(nil)).Elem(),
+		map[string]interface{}{
+			"SYSTEM": TlsCaStore_SYSTEM,
+			"BUNDLED": TlsCaStore_BUNDLED,
 		},
 	)
 	_jsii_.RegisterStruct(

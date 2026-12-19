@@ -26,6 +26,16 @@ type UvConfiguration struct {
 	// bypasses SSL verification and could expose you to MITM attacks.
 	// Experimental.
 	AllowInsecureHost *[]*string `field:"optional" json:"allowInsecureHost" yaml:"allowInsecureHost"`
+	// Control when to generate PEP 740 publish attestations.
+	//
+	// With the `pypi-attestations` preview feature enabled, uv signs distributions by default
+	// when using trusted publishing on PyPI or TestPyPI. Use `always` to require signing, even
+	// on other indexes, or `never` to upload only attestations that already exist.
+	//
+	// Signing sends the filename and digest to Sigstore's public instance and records the
+	// signing identity and signature in its public transparency log.
+	// Experimental.
+	Attestations Attestations `field:"optional" json:"attestations" yaml:"attestations"`
 	// Experimental.
 	Audit *AuditOptions `field:"optional" json:"audit" yaml:"audit"`
 	// Configuration for the uv build backend.
@@ -78,7 +88,7 @@ type UvConfiguration struct {
 	// determine whether any files have changed.
 	//
 	// Cache keys can also include version control information. For example, if a project uses
-	// `setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true }, { file = "pyproject.toml" }]`
+	// `setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true } }, { file = "pyproject.toml" }]`
 	// to include the current Git commit hash in the cache key (in addition to the
 	// `pyproject.toml`). Git tags are also supported via `cache-keys = [{ git = { commit = true, tags = true } }]`.
 	//
@@ -397,10 +407,8 @@ type UvConfiguration struct {
 	MinimumLibcVersion *MinimumLibcVersion `field:"optional" json:"minimumLibcVersion" yaml:"minimumLibcVersion"`
 	// Whether to load TLS certificates from the platform's native certificate store.
 	//
-	// By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-	// certificates from the platform's native certificate store instead.
-	//
-	// (Deprecated: use `system-certs` instead.)
+	// Set [`tls-ca-store`](#tls-ca-store) to `"system"` in place of `native-tls = true`
+	// or `"bundled"` in place of `native-tls = false`.
 	// Experimental.
 	NativeTls *bool `field:"optional" json:"nativeTls" yaml:"nativeTls"`
 	// Don't install pre-built wheels.
@@ -521,6 +529,15 @@ type UvConfiguration struct {
 	// Unknown feature names are ignored with a warning.
 	// Experimental.
 	PreviewFeatures interface{} `field:"optional" json:"previewFeatures" yaml:"previewFeatures"`
+	// The proxy indexes to use when resolving and downloading packages.
+	//
+	// `proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages
+	// at the proxy's `url` and downloads files under the proxy's `artifact-base-url`.
+	//
+	// In lockfiles, uv records the upstream index URL. For package file URLs, uv replaces
+	// the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`.
+	// Experimental.
+	ProxyIndex *[]*ProxyIndex `field:"optional" json:"proxyIndex" yaml:"proxyIndex"`
 	// The URL for publishing packages to the Python package index (by default: <https://upload.pypi.org/legacy/>).
 	// Experimental.
 	PublishUrl *string `field:"optional" json:"publishUrl" yaml:"publishUrl"`
@@ -613,10 +630,28 @@ type UvConfiguration struct {
 	Sources *map[string]*[]interface{} `field:"optional" json:"sources" yaml:"sources"`
 	// Whether to load TLS certificates from the platform's native certificate store.
 	//
-	// By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-	// certificates from the platform's native certificate store instead.
+	// Enabling this setting selects the same roots as setting [`tls-ca-store`](#tls-ca-store)
+	// to `"system"`. When disabled, uv uses the bundled Mozilla roots (`"bundled"`).
 	// Experimental.
 	SystemCerts *bool `field:"optional" json:"systemCerts" yaml:"systemCerts"`
+	// The certificate authority (CA) stores to trust when verifying TLS certificates.
+	//
+	// Use `"system"` for the operating system's certificate store or `"bundled"` for
+	// the Mozilla roots bundled with uv. To trust both, specify a list. Including
+	// `"bundled"` can restore trust in roots removed from the system store.
+	//
+	// Within a single file, uv prefers `tls-ca-store` over [`system-certs`](#system-certs)
+	// and `system-certs` over the deprecated [`native-tls`](#native-tls).
+	//
+	// If any file sets `tls-ca-store`, the highest-priority file that sets any of these
+	// three options determines the entire selection. For example, `system-certs = true`
+	// or `native-tls = true` in the project's `uv.toml` overrides `tls-ca-store = "bundled"`
+	// in the user's `uv.toml`.
+	//
+	// If no file sets `tls-ca-store`, `system-certs` takes precedence over `native-tls`
+	// even when `system-certs` comes from a lower-priority file.
+	// Experimental.
+	TlsCaStore *[]TlsCaStore `field:"optional" json:"tlsCaStore" yaml:"tlsCaStore"`
 	// The backend to use when fetching packages in the PyTorch ecosystem.
 	//
 	// When set, uv will ignore the configured index URLs for packages in the PyTorch ecosystem,

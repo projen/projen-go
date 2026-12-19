@@ -399,6 +399,12 @@ const (
 	// See <https://pyodide.org/en/stable/development/abi/313.html> (wasm32-pyodide2025)
 	// Experimental.
 	TargetTriple_WASM32_HYPHEN_PYODIDE2025 TargetTriple = "WASM32_HYPHEN_PYODIDE2025"
+	// A wasm32 target using the `pyemscripten_2026_0` platform.
+	//
+	// Meant for use with Python 3.14.
+	// See <https://pyodide.org/en/stable/development/abi/314.html> (wasm32-pyemscripten_2026_0)
+	// Experimental.
+	TargetTriple_WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0 TargetTriple = "WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0"
 	// An ARM64 target for iOS device.
 	//
 	// By default, iOS 13.0 is used, but respects the `IPHONEOS_DEPLOYMENT_TARGET`

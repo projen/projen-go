@@ -8,6 +8,15 @@ type Index struct {
 	// Expects to receive a URL (e.g., `https://pypi.org/simple`) or a local path.
 	// Experimental.
 	Url *string `field:"required" json:"url" yaml:"url"`
+	// The URL prefix from which this index serves package files.
+	//
+	// When this index is proxied, uv uses its `artifact-base-url` and the proxy's
+	// `artifact-base-url` to download packages without changing the URLs recorded in the
+	// lockfile.
+	//
+	// PyPI defaults to `https://files.pythonhosted.org/packages/`.
+	// Experimental.
+	ArtifactBaseUrl *string `field:"optional" json:"artifactBaseUrl" yaml:"artifactBaseUrl"`
 	// When uv should use authentication for requests to the index.
 	//
 	// ```toml
@@ -64,6 +73,26 @@ type Index struct {
 	// ```.
 	// Experimental.
 	ExcludeNewer ExcludeNewerOverride `field:"optional" json:"excludeNewer" yaml:"excludeNewer"`
+	// Package-specific cutoffs for distributions resolved from this index.
+	//
+	// For each package, accepts the same date, timestamp, and duration values as the global
+	// `exclude-newer` setting. Set a package's value to `false` to disable `exclude-newer` for that
+	// package on this index.
+	//
+	// These override the index's `exclude-newer` value and the global cutoff. Top-level
+	// `exclude-newer-package` settings take precedence over these overrides.
+	//
+	// This option is in preview and may change in any future release.
+	//
+	// ```toml
+	// [[tool.uv.index]]
+	// name = "internal"
+	// url = "https://internal.example.com/simple"
+	// exclude-newer = "7 days"
+	// exclude-newer-package = { example = false }
+	// ```.
+	// Experimental.
+	ExcludeNewerPackage *map[string]ExcludeNewerOverride `field:"optional" json:"excludeNewerPackage" yaml:"excludeNewerPackage"`
 	// Mark the index as explicit.
 	//
 	// Explicit indexes will _only_ be used when explicitly requested via a `[tool.uv.sources]`

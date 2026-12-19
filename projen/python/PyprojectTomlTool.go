@@ -15,6 +15,8 @@ type PyprojectTomlTool struct {
 	// Measures how hard Python code is for humans to understand.
 	// Experimental.
 	Complexipy interface{} `field:"optional" json:"complexipy" yaml:"complexipy"`
+	// Experimental.
+	Coverage interface{} `field:"optional" json:"coverage" yaml:"coverage"`
 	// A CLI tool to check and validate Python docstring formatting and completeness.
 	// Experimental.
 	Dfc interface{} `field:"optional" json:"dfc" yaml:"dfc"`
@@ -24,6 +26,9 @@ type PyprojectTomlTool struct {
 	// FastAPI web framework configuration.
 	// Experimental.
 	Fastapi interface{} `field:"optional" json:"fastapi" yaml:"fastapi"`
+	// Simple packaging tool for pure Python modules and packages.
+	// Experimental.
+	Flit interface{} `field:"optional" json:"flit" yaml:"flit"`
 	// Modern, extensible Python project management.
 	// Experimental.
 	Hatch interface{} `field:"optional" json:"hatch" yaml:"hatch"`
