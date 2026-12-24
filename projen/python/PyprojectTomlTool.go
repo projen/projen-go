@@ -37,6 +37,9 @@ type PyprojectTomlTool struct {
 	// https://sircypkowskyy.github.io/inwards/guides/configuration/
 	// Experimental.
 	Inwards interface{} `field:"optional" json:"inwards" yaml:"inwards"`
+	// A Python utility to sort imports.
+	// Experimental.
+	Isort interface{} `field:"optional" json:"isort" yaml:"isort"`
 	// Build and publish crates with pyo3, cffi and uniffi bindings as well as rust binaries as python packages.
 	// Experimental.
 	Maturin interface{} `field:"optional" json:"maturin" yaml:"maturin"`
