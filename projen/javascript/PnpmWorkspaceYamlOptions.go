@@ -480,9 +480,9 @@ type PnpmWorkspaceYamlOptions struct {
 	// Glob patterns are supported.
 	// Experimental.
 	Packages *[]*string `field:"optional" json:"packages" yaml:"packages"`
-	// A list of dependencies that are patched.
+	// A map of dependencies to patch files, or an object that configures patch rules and unused-patch handling.
 	// Experimental.
-	PatchedDependencies *map[string]*string `field:"optional" json:"patchedDependencies" yaml:"patchedDependencies"`
+	PatchedDependencies interface{} `field:"optional" json:"patchedDependencies" yaml:"patchedDependencies"`
 	// The generated patch file will be saved to this directory.
 	// Experimental.
 	PatchesDir *string `field:"optional" json:"patchesDir" yaml:"patchesDir"`

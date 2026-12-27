@@ -58,6 +58,9 @@ type PyprojectTomlTool struct {
 	// Python dependency management and packaging made easy.
 	// Experimental.
 	Poetry interface{} `field:"optional" json:"poetry" yaml:"poetry"`
+	// Dynamic versioning plugin for Poetry, based on VCS tags.
+	// Experimental.
+	PoetryDynamicVersioning interface{} `field:"optional" json:"poetryDynamicVersioning" yaml:"poetryDynamicVersioning"`
 	// Static type checker for Python.
 	// Experimental.
 	Pyright interface{} `field:"optional" json:"pyright" yaml:"pyright"`
@@ -100,6 +103,9 @@ type PyprojectTomlTool struct {
 	// Improved build system generator for Python C/C++/Fortran extensions.
 	// Experimental.
 	ScikitBuild interface{} `field:"optional" json:"scikitBuild" yaml:"scikitBuild"`
+	// Automatic semantic versioning, changelog generation and publishing for Python projects.
+	// Experimental.
+	SemanticRelease interface{} `field:"optional" json:"semanticRelease" yaml:"semanticRelease"`
 	// Easily download, build, install, upgrade, and uninstall Python packages.
 	// Experimental.
 	Setuptools interface{} `field:"optional" json:"setuptools" yaml:"setuptools"`
