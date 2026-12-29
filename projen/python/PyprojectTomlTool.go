@@ -61,6 +61,8 @@ type PyprojectTomlTool struct {
 	// Dynamic versioning plugin for Poetry, based on VCS tags.
 	// Experimental.
 	PoetryDynamicVersioning interface{} `field:"optional" json:"poetryDynamicVersioning" yaml:"poetryDynamicVersioning"`
+	// Experimental.
+	Pylint interface{} `field:"optional" json:"pylint" yaml:"pylint"`
 	// Static type checker for Python.
 	// Experimental.
 	Pyright interface{} `field:"optional" json:"pyright" yaml:"pyright"`
