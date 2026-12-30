@@ -26,6 +26,8 @@ type PyprojectTomlTool struct {
 	// FastAPI web framework configuration.
 	// Experimental.
 	Fastapi interface{} `field:"optional" json:"fastapi" yaml:"fastapi"`
+	// Experimental.
+	Flake8 interface{} `field:"optional" json:"flake8" yaml:"flake8"`
 	// Simple packaging tool for pure Python modules and packages.
 	// Experimental.
 	Flit interface{} `field:"optional" json:"flit" yaml:"flit"`
